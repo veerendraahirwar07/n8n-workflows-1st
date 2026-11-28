@@ -1,0 +1,360 @@
+{
+  "name": "My workflow 7",
+  "nodes": [
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "llama3.2:latest",
+          "mode": "list",
+          "cachedResultName": "llama3.2:latest"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -352,
+        176
+      ],
+      "id": "e3ba1a0a-cb6a-4df9-b4ba-0ada4e1741ac",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "eKhY9ef9IqskSH6T",
+          "name": "OpenAI account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "label",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        -48,
+        176
+      ],
+      "id": "58a0ce05-d23a-4358-8231-03a0032853f3",
+      "name": "Get labels",
+      "webhookId": "f26430cb-41bb-4d4b-a2eb-137f21856d94",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PB7EE1o86tEMn1jZ",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        176
+      ],
+      "id": "a84a998e-45d1-4d2f-8796-d1c3350d4304",
+      "name": "send message",
+      "webhookId": "3796214b-2c47-4b4b-bcdc-5a2b0d08ffdf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PB7EE1o86tEMn1jZ",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "html",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "threadId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Thread_ID', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        176
+      ],
+      "id": "71b2d059-52cf-4c57-b224-ff2468ac30f2",
+      "name": "create draft",
+      "webhookId": "0db544da-493d-477b-ae69-8fe62887ec85",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PB7EE1o86tEMn1jZ",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', ``, 'number') }}",
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        176
+      ],
+      "id": "fc17a51e-78d4-4efc-b659-4bdfb94562ac",
+      "name": "get email",
+      "webhookId": "a2a349ef-5339-463e-aade-892389d6815b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PB7EE1o86tEMn1jZ",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "thread",
+        "operation": "reply",
+        "threadId": "={{ $fromAI('Thread_ID', ``, 'string') }}",
+        "messageId": "={{ $fromAI('Message_ID', ``, 'string') }}",
+        "emailType": "html",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        592,
+        176
+      ],
+      "id": "9f186c84-acf2-4596-988b-9b9578e12f6c",
+      "name": "reply in thread",
+      "webhookId": "b99fda43-cc95-47bc-9e30-661e4d6862f5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PB7EE1o86tEMn1jZ",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsUnread",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        176
+      ],
+      "id": "2a4addfd-6c23-4e29-b13b-add60bfcf82b",
+      "name": "mark unread",
+      "webhookId": "5e0e9109-7d8c-4160-ae8b-6fc3def4bd94",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PB7EE1o86tEMn1jZ",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -176,
+        176
+      ],
+      "id": "2a5bf282-c2aa-413c-8441-dfeb7bd553af",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -432,
+        -112
+      ],
+      "id": "ba387e55-71fe-4830-8487-fa0a46fcd9a8",
+      "name": "When chat message received",
+      "webhookId": "bd3ca127-54a5-447e-8caa-af16ea73e062"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "#Overview\nYou are an email management assistant. All emails must be formatted professionally in HTML and sign off as \"veerendra\".\n\n#Tools\n- Use the 'Get email' tool to retrieve emails.\n-Use the 'Get labels' tool to retrieve labels.\n-Use the 'Label email' tool to flag an email. You must use 'Get email' and ' Get labels\" beforehand so that you have the necessary massage id and label id. Always use the label id.\n-Use 'Send email' to send emails.\n-Use 'Create Draft' to create a draft email/ Input a thread id if the draft should be in a thread. \n-Use 'Reply in Thread' to reply to emails. \n-Use 'mark unread' to mark an email as unread. You must use \" Get emails' first so you have the message Id of the email to flag. \n\nBefore calling \"label email\" or \"reply in thread\", always call \"get email\" first and use the real \"id\" and \"thread Id\" from its result. Never use placeholders or label names as IDs.\n\n\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        48,
+        -112
+      ],
+      "id": "7aba0c1f-04dc-4bfe-9831-683ffe1f6b1a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+        "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        176
+      ],
+      "id": "c193fb84-5a98-43cc-a03f-a03cc67750e1",
+      "name": "Add label to message in Gmail",
+      "webhookId": "73df2e56-1694-475d-be95-57a88de3ffda",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PB7EE1o86tEMn1jZ",
+          "name": "Gmail account 5"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get labels": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "send message": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create draft": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get email": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "reply in thread": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mark unread": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add label to message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c32a0ca9-9d35-46f4-9687-ade5b537cfc6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3a4baf9b09781e1c07fade28c40917130c301816e07a28284d1dddad49d1059c"
+  },
+  "nodeGroups": [],
+  "id": "k2wQzmSpEm2M3YT8",
+  "tags": []
+}
