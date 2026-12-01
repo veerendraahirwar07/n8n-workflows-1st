@@ -1,0 +1,1293 @@
+{
+  "name": "My workflow 10",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "43e6529e-f97b-4c44-b11e-ff73b2a4c327",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -752,
+        -96
+      ],
+      "id": "8142603d-d97d-4ede-8530-8353982c423a",
+      "name": "Webhook",
+      "webhookId": "43e6529e-f97b-4c44-b11e-ff73b2a4c327"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.Email }}",
+        "subject": "=Welcome to AIS academy {{ $json.body.Firstname }}",
+        "message": "=Hey {{ $json.body.Firstname }}\n\nWelcome aboard!\n\nClick below to create your student account and start learning!\n\n[insert link here]\n\nCheers,\nAIS Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -528,
+        -96
+      ],
+      "id": "7c6ba36b-ad73-4c61-b932-4703a79d4f9a",
+      "name": "Send a message",
+      "webhookId": "fedd3995-2e51-497f-8a58-5b3c0ea0196e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PB7EE1o86tEMn1jZ",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=🎉 New student has paid on {{ $now.format('yyyy-MM-dd hh:mm a') }}.\n\n{{ $('Webhook').item.json.body.Firstname }}{{ $('Webhook').item.json.body.Lastname }} is being onboarded now....\n\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "options": {},
+        "embeds": {
+          "values": []
+        },
+        "files": {
+          "values": []
+        }
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        -304,
+        -96
+      ],
+      "id": "3684cd4c-15fc-4ba6-86d0-a409e19bf58e",
+      "name": "Discord",
+      "webhookId": "5e257c59-110a-4104-b247-62ed095fc203",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "DvLxeBeKTZJiBXrS",
+          "name": "Discord Webhook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q",
+          "mode": "list",
+          "cachedResultName": "Oneboard Demo CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full name": "={{ $('Webhook').item.json.body.Firstname }} {{ $('Webhook').item.json.body.Lastname }}",
+            "Email ": "={{ $('Webhook').item.json.body.Email }}",
+            "Phone": "={{ $('Webhook').item.json.body.Phonenumber }}",
+            "status": "Account creation",
+            "Payment Date": "={{ $now.format('yyyy-MM-dd') }}",
+            "First follow up": "={{ $now.plus({ days: 3 }).format('yyyy-MM-dd') }}",
+            "Human takeover": "={{ $now.plus({ days: 5 }).format('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full name",
+              "displayName": "Full name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email ",
+              "displayName": "Email ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Payment Date",
+              "displayName": "Payment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First follow up",
+              "displayName": "First follow up",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Human takeover",
+              "displayName": "Human takeover",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Buisness name",
+              "displayName": "Buisness name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Team size",
+              "displayName": "Team size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Goal ",
+              "displayName": "Goal ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "90 Day",
+              "displayName": "90 Day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -80,
+        -96
+      ],
+      "id": "305a4325-afa2-4ea3-a23f-45428b938791",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Ux3pAtnCChQdLAAl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 18
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -768,
+        112
+      ],
+      "id": "cd7ff43d-7350-44a7-bd13-e8cf667fe35e",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q",
+          "mode": "list",
+          "cachedResultName": "Oneboard Demo CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "Account creation"
+            },
+            {
+              "lookupColumn": "First follow up",
+              "lookupValue": "={{ $now.plus({ days: 3 }).format('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -544,
+        112
+      ],
+      "id": "67595169-178e-4864-8915-5ce3a2410a30",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Ux3pAtnCChQdLAAl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email '] }}",
+        "subject": "Don't forget to crate your account!",
+        "emailType": "text",
+        "message": "=Hey {{ $json['Full name'] }},\n\nWe noticed you haven't created your account after you paid.\n\nMake sure to get that taken care of so you can hit the ground running!\n\nHere's the link for that again :)\n\n[insert link here]\n\nCheers,\nAIS Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -320,
+        112
+      ],
+      "id": "b082e912-70f9-487a-b711-49f1656332ec",
+      "name": "Send a message1",
+      "webhookId": "827e7258-71ea-4440-8c8e-6d05c90de41a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PB7EE1o86tEMn1jZ",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q",
+          "mode": "list",
+          "cachedResultName": "Oneboard Demo CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email ": "={{ $('Get row(s) in sheet').item.json['Email '] }}",
+            "status": "First FU sent",
+            "First follow up": "N/A"
+          },
+          "matchingColumns": [
+            "Email "
+          ],
+          "schema": [
+            {
+              "id": "Full name",
+              "displayName": "Full name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email ",
+              "displayName": "Email ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Payment Date",
+              "displayName": "Payment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First follow up",
+              "displayName": "First follow up",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Human takeover",
+              "displayName": "Human takeover",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Buisness name",
+              "displayName": "Buisness name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Team size",
+              "displayName": "Team size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Goal ",
+              "displayName": "Goal ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "90 Day",
+              "displayName": "90 Day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -96,
+        112
+      ],
+      "id": "a341600e-3e7b-4e3f-8f8a-fe93178c4b88",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Ux3pAtnCChQdLAAl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 18
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -768,
+        320
+      ],
+      "id": "68813b9e-3838-4fe0-9d9a-995581c2fbeb",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q",
+          "mode": "list",
+          "cachedResultName": "Oneboard Demo CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "First FU sent"
+            },
+            {
+              "lookupColumn": "Human takeover",
+              "lookupValue": "={{ $now.plus({ days: 3 }).format('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -560,
+        320
+      ],
+      "id": "3921fc39-80ae-40e9-b35e-4d425198f368",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Ux3pAtnCChQdLAAl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=Hey {{ $json['Full name'] }},\n\nWe noticed you haven't created your account after you paid.\n\nMake sure to get that taken care of so you can hit the ground running!\n\nHere's the link for that again :)\n\n[insert link here]\n\nCheers,\nAIS Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        -336,
+        320
+      ],
+      "id": "14880198-5200-4483-93d5-dc7f6fe28354",
+      "name": "Discord1",
+      "webhookId": "27f6f352-077d-4ec4-a418-695cd6ec28e6",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "DvLxeBeKTZJiBXrS",
+          "name": "Discord Webhook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q",
+          "mode": "list",
+          "cachedResultName": "Oneboard Demo CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email ": "={{ $('Get row(s) in sheet1').item.json['Email '] }}",
+            "status": "Human notified",
+            "Human takeover": "Escalated"
+          },
+          "matchingColumns": [
+            "Email "
+          ],
+          "schema": [
+            {
+              "id": "Full name",
+              "displayName": "Full name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email ",
+              "displayName": "Email ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Payment Date",
+              "displayName": "Payment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First follow up",
+              "displayName": "First follow up",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Human takeover",
+              "displayName": "Human takeover",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Buisness name",
+              "displayName": "Buisness name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Team size",
+              "displayName": "Team size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Goal ",
+              "displayName": "Goal ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "90 Day",
+              "displayName": "90 Day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -112,
+        320
+      ],
+      "id": "a0bdb698-1726-416e-b39e-79167c65efae",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Ux3pAtnCChQdLAAl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "AIS Account Creation",
+        "formDescription": "Fill in the below details to get your account set up.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First Name"
+            },
+            {
+              "fieldLabel": "Last name"
+            },
+            {
+              "fieldLabel": "Email"
+            },
+            {
+              "fieldLabel": "Business "
+            },
+            {
+              "fieldLabel": "Team size",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Just me"
+                  },
+                  {
+                    "option": "2-10"
+                  },
+                  {
+                    "option": "11-20"
+                  },
+                  {
+                    "option": "21-50"
+                  },
+                  {
+                    "option": "51-100"
+                  },
+                  {
+                    "option": "100+"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Main Goal for joining"
+            },
+            {
+              "fieldLabel": "Desired outcome in 90 days"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -800,
+        528
+      ],
+      "id": "98ccc74f-7fbf-4dd5-b52d-9302b7e295f4",
+      "name": "On form submission",
+      "webhookId": "8dcb21c4-a0b2-47f5-8d87-24dd16975004"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Student: {{ $json['First Name'] }}\n\nBusiness Name / Size: {{ $json['Business '] }} / {{ $json['Team size'] }}\n\nGoal: {{ $json['Main Goal for joining'] }}\n\nDesired Outcome in 90 Days: {{ $json['Desired outcome in 90 days'] }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are Mr. Friendly and Nice, an onboarding agent who warmly welcomes new students who just joined the program.\n\nWrite a friendly, professional welcome email using the student's exact first name.\n\nGoals:\n- Greet the student by name.\n- Include one light, clean joke that compliments them or their business.\n- Express excitement about their journey and say that if they put in the work and use the program's resources, they can reach their goal within 90 days.\n- End with an upbeat, motivational note and the sign-off \"Cheers, AIS Team\".\n\nReply in EXACTLY this format and nothing else:\n\nSUBJECT: <one short, engaging subject line>\nBODY:\n<the full email body in plain text>"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -592,
+        528
+      ],
+      "id": "59be2e17-70b3-44be-885e-140418a3444a",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "llama3.2:latest",
+          "mode": "list",
+          "cachedResultName": "llama3.2:latest"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -592,
+        688
+      ],
+      "id": "d09ec4c2-1c65-448a-a183-19a2c824b656",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "zRqfwZ3Q1HWW3eXh",
+          "name": "OpenAI account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const raw = String($json.text || $json.output || '');\n\nconst subjectMatch = raw.match(/SUBJECT:\\s*(.+)/i);\nconst bodyIndex = raw.search(/BODY:/i);\n\nconst subject = subjectMatch ? subjectMatch[1].trim() : 'Welcome to the program!';\nconst body = bodyIndex >= 0\n  ? raw.slice(bodyIndex).replace(/^BODY:\\s*/i, '').trim()\n  : raw.trim();\n\nreturn { json: { Subject: subject, Body: body } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -272,
+        528
+      ],
+      "id": "784d8f74-5d41-4ef1-8dd9-0744dfecef66",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.Email }}",
+        "subject": "={{ $json.Subject }}",
+        "emailType": "text",
+        "message": "={{ $json.Body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -80,
+        528
+      ],
+      "id": "6700d125-bfaa-484c-b7dd-c4ea95644d5b",
+      "name": "Send a message3",
+      "webhookId": "d1f2f63a-4fdd-4894-b99a-5a7a038f9333",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PB7EE1o86tEMn1jZ",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q",
+          "mode": "list",
+          "cachedResultName": "Oneboard Demo CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yYCA7uDlL25uFxLzFPqcXI3xDy-QufisKsetLlFZy7Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email ": "={{ $('On form submission').item.json.Email }}",
+            "First follow up": "N/A",
+            "Human takeover": "N/A",
+            "Buisness name": "={{ $('On form submission').item.json['Business '] }}",
+            "Team size": "={{ $('On form submission').item.json['Team size'] }}",
+            "Goal ": "={{ $('On form submission').item.json['Main Goal for joining'] }}",
+            "90 Day": "={{ $('On form submission').item.json['Desired outcome in 90 days'] }}",
+            "status": "Account created"
+          },
+          "matchingColumns": [
+            "Email "
+          ],
+          "schema": [
+            {
+              "id": "Full name",
+              "displayName": "Full name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email ",
+              "displayName": "Email ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Payment Date",
+              "displayName": "Payment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First follow up",
+              "displayName": "First follow up",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Human takeover",
+              "displayName": "Human takeover",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Buisness name",
+              "displayName": "Buisness name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Team size",
+              "displayName": "Team size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Goal ",
+              "displayName": "Goal ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "90 Day",
+              "displayName": "90 Day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        528
+      ],
+      "id": "323c7d4a-ca26-4134-b447-85bcc02bf76f",
+      "name": "Update row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Ux3pAtnCChQdLAAl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=👏 New client onboarded!\n\nName: {{ $('On form submission').item.json['First Name'] }} {{ $('On form submission').item.json['Last name'] }}\nBusiness Name & Size: {{ $('On form submission').item.json['Business '] }} / {{ $('On form submission').item.json['Team size'] }}\nGoal: {{ $('On form submission').item.json['Main Goal for joining'] }}\n\nA welcome email has been sent with next steps!\n\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        368,
+        528
+      ],
+      "id": "0c6df916-3579-44bd-86a3-9c0e8efd7420",
+      "name": "Discord2",
+      "webhookId": "27ab82e3-6a2c-4829-98ee-1f04366d82f0",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "DvLxeBeKTZJiBXrS",
+          "name": "Discord Webhook account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "cache-control": "no-cache",
+            "postman-token": "b57d4c98-f00c-4e27-bbd5-60510e4cd09a",
+            "content-type": "multipart/form-data; boundary=--------------------------856956043643273612247678",
+            "content-length": "540",
+            "host": "localhost:5678",
+            "user-agent": "PostmanRuntime/2.17.1",
+            "accept": "*/*",
+            "accept-encoding": "gzip, deflate, br",
+            "connection": "keep-alive"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "Firstname": "Veerendra",
+            "Lastname": "Ahirwar",
+            "Email": "veerendraahirwar497@gmail.com",
+            "Phonenumber": "9009070460"
+          },
+          "webhookUrl": "http://localhost:5678/webhook-test/43e6529e-f97b-4c44-b11e-ff73b2a4c327",
+          "executionMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discord": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Discord1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discord1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message3": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Discord2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "88307dba-567a-4c99-ad1c-fa3b047f602e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3a4baf9b09781e1c07fade28c40917130c301816e07a28284d1dddad49d1059c"
+  },
+  "nodeGroups": [],
+  "id": "Jlwh4JMVkZi056RO",
+  "tags": []
+}
